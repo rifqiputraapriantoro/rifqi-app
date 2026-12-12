@@ -34,6 +34,7 @@ The notes routes return 503 if no database is configured. The `notes` table is c
 | Variable | Used by | Notes |
 |---|---|---|
 | `DB_HOST` | server | Default `localhost` |
+| `DB_PORT` | server | Default 3306. Local Docker MySQL uses 3307 |
 | `DB_USER`, `DB_PASS`, `DB_NAME` | server | Set in cPanel (Node.js app → Environment variables); the `rifg4821_` prefix applies on the host |
 | `PORT` | server | Local only, default 3000 |
 | `FTP_HOST`, `FTP_USER`, `FTP_PASS` | deploy | Prompted if not set. Never commit them |
@@ -48,12 +49,12 @@ Local settings go in a git-ignored `.env` file (loaded automatically by `npm run
 ```bash
 cp .env.example .env    # then edit DB_HOST, DB_USER, DB_PASS, DB_NAME
 ```
-Local database (recommended, via Docker): `docker compose up -d`. The defaults in `.env.example` match it.
+Local database (recommended, via Docker): `docker compose up -d` (MySQL on **port 3307**). The defaults in `.env.example` match it.
 
 Without a database the page shows "MySQL not connected" and hides the notes form. To use notes, run MySQL
 (local or Docker) and fill in `.env`, or pass the settings inline:
 ```bash
-DB_HOST=127.0.0.1 DB_USER=rifqi DB_PASS=devpass DB_NAME=rifqi_dev npm run dev
+DB_HOST=127.0.0.1 DB_PORT=3307 DB_USER=rifqi DB_PASS=devpass DB_NAME=rifqi_dev npm run dev
 ```
 Production-style run (one server on http://localhost:3000): `npm run build && npm start`
 
