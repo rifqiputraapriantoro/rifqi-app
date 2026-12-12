@@ -24,6 +24,7 @@ const ask = (q, hidden) => new Promise((res) => {
     ['app.js', 'app.js'],
     ['server/app.js', 'server/app.js'],
     ['server/createApp.js', 'server/createApp.js'],
+    ['server/auth.js', 'server/auth.js'],
     ['server/migrate.js', 'server/migrate.js'],
     ['package.json', 'package.json'],
   ];

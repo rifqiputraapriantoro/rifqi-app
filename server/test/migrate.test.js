@@ -62,3 +62,10 @@ test('the real notes migration creates the notes table', async () => {
   await require('../migrations/001_create_notes.js').up({ query: async (s) => sqls.push(s) });
   assert.match(sqls[0], /CREATE TABLE IF NOT EXISTS notes/);
 });
+
+test('the real config migration creates the config table', async () => {
+  const sqls = [];
+  await require('../migrations/002_create_config.js').up({ query: async (s) => sqls.push(s) });
+  assert.match(sqls[0], /CREATE TABLE IF NOT EXISTS config/);
+  assert.match(sqls[0], /`key` VARCHAR\(64\) PRIMARY KEY/);
+});

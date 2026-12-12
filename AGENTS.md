@@ -22,8 +22,11 @@ React (Vite) frontend + Express API + MySQL, hosted on cPanel shared hosting (Cl
 | `server/test/migrate.test.js` | Migration runner tests |
 | `docker-compose.yml` | Local MySQL (matches `.env.example`) |
 | `server/createApp.js` | Express app factory `createApp({pool, distDir})`: routes, static + SPA fallback, error handler |
+| `server/auth.js` | PIN hashing, config-table session helpers, cookie parse/set |
 | `server/test/app.test.js` | Server tests (`node:test`, fake pool, no real DB needed) |
-| `client/src/App.jsx` | React UI: health badges, notes list/add/delete |
+| `client/src/App.jsx` | React UI: PIN setup/login, home menus, nested screens, notes |
+| `client/src/menu.js` | Home menu tree (Pelajaran → Kimia/Matematika, Catatan) |
+| `client/src/style.css` | Mobile-first youthful layout |
 | `client/src/__tests__/App.test.jsx` | Client tests (Vitest + Testing Library, mocked `fetch`) |
 | `client/vite.config.js` | Vite config, `/api` dev proxy to :3000, Vitest jsdom env |
 | `deploy/deploy.js` | FTP uploader (`basic-ftp`); `--dry-run` lists files |
@@ -31,7 +34,9 @@ React (Vite) frontend + Express API + MySQL, hosted on cPanel shared hosting (Cl
 
 ## API
 - `GET /api/health` → `{ok, node, db, time}` (`db` false if no/failed DB)
-- `GET /api/notes` · `POST /api/notes {text}` · `DELETE /api/notes/:id` (503 if DB not configured; `notes` table created by migration `001_create_notes.js`)
+- `GET /api/auth/status` → `{db, needsSetup, authenticated}`
+- `POST /api/auth/setup {pin, confirm}` · `POST /api/auth/login {pin}` · `POST /api/auth/logout` (PIN is 4–6 digits, hashed in `config.pin_hash`; session cookie `sid`; `config` table from migration `002_create_config.js`)
+- `GET /api/notes` · `POST /api/notes {text}` · `DELETE /api/notes/:id` (503 if DB not configured; 401 if not logged in; `notes` table created by migration `001_create_notes.js`)
 
 ## Environment variables
 `DB_HOST` (default `localhost`), `DB_PORT` (default 3306; local Docker MySQL uses 3307), `DB_USER`, `DB_PASS`, `DB_NAME` (server, set in cPanel Node.js app). Deploy: `FTP_HOST`, `FTP_USER`, `FTP_PASS`, optional `REMOTE_DIR`. Locally these load from a git-ignored `.env` (see `.env.example`) via `node --env-file-if-exists=.env` in `dev`/`start`; on the host cPanel provides them. `PORT` (local, default 3000), `NODE_ENV` set by cPanel.
@@ -45,6 +50,6 @@ React (Vite) frontend + Express API + MySQL, hosted on cPanel shared hosting (Cl
 - `npm run deploy:dry` – list files that would upload
 
 ## Deploy notes
-- Uploaded: `app.js`, `server/app.js`, `server/createApp.js`, `server/migrate.js`, `server/migrations/**`, `package.json`, `client/dist/**`, `tmp/restart.txt`. **If a new server file is added, add it to the `files` list in `deploy/deploy.js`.**
+- Uploaded: `app.js`, `server/app.js`, `server/createApp.js`, `server/auth.js`, `server/migrate.js`, `server/migrations/**`, `package.json`, `client/dist/**`, `tmp/restart.txt`. **If a new server file is added, add it to the `files` list in `deploy/deploy.js`.**
 - If dependencies changed, run **Run NPM Install** in cPanel → Setup Node.js App, then Restart.
 - Debug server errors via `stderr.log` in the app root.
