@@ -110,8 +110,9 @@ Every change to app flow must come with new or updated tests.
 
 ### Each deploy
 ```bash
-export FTP_HOST=ftp.rifqiputra.com FTP_USER='rifqiftp@rifqiputra.com'
+# one-time: put FTP_HOST, FTP_USER (and optionally FTP_PASS) in your git-ignored .env
 npm run deploy      # builds React, uploads, touches tmp/restart.txt
+# FTP_PASS not in .env? The script asks for it (hidden)
 ```
 The script uploads `app.js`, `server/app.js`, `server/createApp.js`, `server/auth.js`, `server/migrate.js`,
 `server/migrations/**`, `package.json`, `client/dist/**` and `tmp/restart.txt`. It never uploads `node_modules` or secrets.

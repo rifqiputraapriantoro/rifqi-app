@@ -39,7 +39,7 @@ React (Vite) frontend + Express API + MySQL, hosted on cPanel shared hosting (Cl
 - `GET /api/notes` · `POST /api/notes {text}` · `DELETE /api/notes/:id` (503 if DB not configured; 401 if not logged in; `notes` table created by migration `001_create_notes.js`)
 
 ## Environment variables
-`DB_HOST` (default `localhost`), `DB_PORT` (default 3306; local Docker MySQL uses 3307), `DB_USER`, `DB_PASS`, `DB_NAME` (server, set in cPanel Node.js app). Deploy: `FTP_HOST`, `FTP_USER`, `FTP_PASS`, optional `REMOTE_DIR`. Locally these load from a git-ignored `.env` (see `.env.example`) via `node --env-file-if-exists=.env` in `dev`/`start`; on the host cPanel provides them. `PORT` (local, default 3000), `NODE_ENV` set by cPanel.
+`DB_HOST` (default `localhost`), `DB_PORT` (default 3306; local Docker MySQL uses 3307), `DB_USER`, `DB_PASS`, `DB_NAME` (server, set in cPanel Node.js app). Deploy: `FTP_HOST`, `FTP_USER`, `FTP_PASS`, optional `REMOTE_DIR` (read from `.env` by `npm run deploy`; shell env vars also work). Locally these load from a git-ignored `.env` (see `.env.example`) via `node --env-file-if-exists=.env` in `dev`/`start`; on the host cPanel provides them. `PORT` (local, default 3000), `NODE_ENV` set by cPanel.
 
 ## Commands
 - `docker compose up -d` – local MySQL on port 3307 (then `cp .env.example .env`)
