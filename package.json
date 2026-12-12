@@ -1,0 +1,24 @@
+{
+  "name": "rifqiputra-app",
+  "version": "1.0.0",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "dev": "concurrently -n api,web \"node --watch --env-file-if-exists=.env server/app.js\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "start": "node --env-file-if-exists=.env server/app.js",
+    "deploy": "npm run build && node deploy/deploy.js",
+    "deploy:dry": "node deploy/deploy.js --dry-run",
+    "test": "npm run test:server && npm run test:client",
+    "test:server": "node --test \"server/test/*.test.js\"",
+    "test:client": "npm --prefix client install && npm --prefix client test"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  },
+  "devDependencies": {
+    "basic-ftp": "^5.0.5",
+    "concurrently": "^9.1.0"
+  }
+}
