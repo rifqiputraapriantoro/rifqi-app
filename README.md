@@ -63,6 +63,9 @@ DB_HOST=127.0.0.1 DB_PORT=3307 DB_USER=rifqi DB_PASS=devpass DB_NAME=rifqi_dev n
 ```
 Production-style run (one server on http://localhost:3000): `npm run build && npm start`
 
+## Install on a phone
+After a deploy to https://rifqiputra.com, open the site in the phone browser. Android Chrome shows **Install app** (or the browser menu → Add to Home screen). On iPhone, use **Share → Add to Home Screen**. The installed icon opens the app without the browser address bar. The service worker is registered only in the production build, so `npm run dev` does not install a worker.
+
 ## Scripts
 | Command | What it does |
 |---|---|

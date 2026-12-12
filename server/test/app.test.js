@@ -203,6 +203,18 @@ test('DB errors become 500 JSON', () => {
   });
 });
 
+test('install files are served with install-friendly headers', () => {
+  fs.writeFileSync(path.join(distDir, 'manifest.webmanifest'), '{}');
+  fs.writeFileSync(path.join(distDir, 'sw.js'), '/* sw */');
+  return withServer(null, async (base) => {
+    const manifest = await fetch(base + '/manifest.webmanifest');
+    assert.match(manifest.headers.get('content-type'), /application\/manifest\+json/);
+    const sw = await fetch(base + '/sw.js');
+    assert.equal(sw.headers.get('cache-control'), 'no-cache');
+    assert.match(await sw.text(), /sw/);
+  });
+});
+
 test('unknown routes fall back to the SPA index', () =>
   withServer(null, async (base) => {
     assert.match(await (await fetch(base + '/some/page')).text(), /spa/);

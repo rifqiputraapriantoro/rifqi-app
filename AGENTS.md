@@ -24,12 +24,16 @@ React (Vite) frontend + Express API + MySQL, hosted on cPanel shared hosting (Cl
 | `server/createApp.js` | Express app factory `createApp({pool, distDir})`: routes, static + SPA fallback, error handler |
 | `server/auth.js` | PIN hashing, config-table session helpers, cookie parse/set |
 | `server/test/app.test.js` | Server tests (`node:test`, fake pool, no real DB needed) |
+| `server/test/pwa.test.js` | Checks the install manifest, icons, and service worker |
 | `client/src/App.jsx` | React UI: PIN setup/login, home menus, nested screens, notes |
 | `client/src/menu.js` | Home menu tree (Pelajaran → Kimia/Matematika, Catatan). Kimia includes Materi → Tabel periodik |
 | `client/src/periodic.js` | Element data, golongan mnemonics, and table cell layout |
 | `client/src/PeriodicTable.jsx` | Periodic table plus “Cara hafal” tab |
 | `client/src/style.css` | Mobile-first youthful layout |
 | `client/src/__tests__/App.test.jsx` | Client tests (Vitest + Testing Library, mocked `fetch`) |
+| `client/public/manifest.webmanifest` | Install manifest (standalone, home-screen icons) |
+| `client/public/sw.js` | Service worker so phones can install the app; API calls stay on the network |
+| `client/public/icons/` | Home-screen icons (192, 512, maskable, Apple touch icon) |
 | `client/vite.config.js` | Vite config, `/api` dev proxy to :3000, Vitest jsdom env |
 | `deploy/deploy.js` | FTP uploader (`basic-ftp`); `--dry-run` lists files |
 | `README.md` | Human setup/deploy guide |

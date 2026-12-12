@@ -108,7 +108,12 @@ function createApp({ pool, distDir, migrationsDir } = {}) {
   }));
 
   const dist = distDir || path.join(__dirname, '../client/dist');
-  app.use(express.static(dist));
+  app.use(express.static(dist, {
+    setHeaders(res, filePath) {
+      if (filePath.endsWith('.webmanifest')) res.type('application/manifest+json');
+      if (filePath.endsWith(`${path.sep}sw.js`)) res.setHeader('Cache-Control', 'no-cache');
+    },
+  }));
   app.get('*', (req, res) => res.sendFile(path.join(dist, 'index.html')));
 
   app.use((err, req, res, next) => {
