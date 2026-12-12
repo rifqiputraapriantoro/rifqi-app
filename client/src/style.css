@@ -150,6 +150,69 @@ h1 { margin: 8px 0 0; font-size: 34px; line-height: 1.1; }
 .soon span { font-size: 42px; }
 .err { color: #c0392b; font-weight: 700; }
 
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.tabs button {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 800 15px Nunito, sans-serif;
+}
+.tabs button.on { background: var(--violet); color: #fff; }
+.ptable-scroll { overflow-x: auto; padding-bottom: 6px; }
+.ptable { display: grid; grid-template-columns: repeat(18, 36px); gap: 3px; width: max-content; }
+.ptable.fblock { grid-template-columns: repeat(15, 36px); }
+.el {
+  width: 36px; height: 40px;
+  border: 0; border-radius: 8px;
+  padding: 2px 0 0;
+  display: grid; place-items: center; align-content: center;
+  color: #1d1633;
+  font-family: Nunito, sans-serif;
+}
+.el small { font-size: 8px; line-height: 1; font-weight: 700; }
+.el b { font-size: 12px; line-height: 1.1; }
+.el.empty { visibility: hidden; }
+.el.marker {
+  display: grid; place-items: center;
+  background: #dcd6f7;
+  color: #1d1633;
+  font-size: 9px;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+}
+.el.on { outline: 2px solid #1d1633; }
+.cat-alkali { background: #ffb3b0; }
+.cat-alkaline { background: #ffd0b5; }
+.cat-transition { background: #ffe59a; }
+.cat-post { background: #c5c1ff; }
+.cat-metalloid { background: #9ef0d8; }
+.cat-nonmetal { background: #b9dcff; }
+.cat-halogen { background: #a8f3f0; }
+.cat-noble { background: #e4e7ee; }
+.cat-lanthanide { background: #ffc2dd; }
+.cat-actinide { background: #ffc1ad; }
+.cat-unknown { background: #d5d8de; }
+.el-detail {
+  display: flex; gap: 12px; align-items: center;
+  background: #fff; border-radius: 18px; padding: 12px 14px; margin-bottom: 12px;
+}
+.el-detail b { font-size: 28px; }
+.el-detail div { display: grid; }
+.el-detail small, .fine, .row-label { color: var(--muted); }
+.row-label { margin: 14px 0 6px; font-weight: 800; }
+.fine { font-size: 13px; }
+.steps { margin: 0 0 14px; padding-left: 18px; }
+.steps li { margin: 6px 0; }
+.hafal { background: #fff; border-radius: 20px; padding: 14px 14px 12px; margin-bottom: 12px; }
+.hafal h2 { margin: 0; font-size: 16px; }
+.hafal p { margin: 8px 0; font-size: 18px; line-height: 1.35; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: #f3efff; border-radius: 999px; padding: 4px 8px; font-size: 12px; font-weight: 700; }
+
 @media (min-width: 720px) {
   body { padding: 24px 0; }
   .app {

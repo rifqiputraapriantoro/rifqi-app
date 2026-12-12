@@ -57,6 +57,24 @@ describe('App', () => {
     expect(await screen.findByText('Segera hadir')).toBeTruthy();
   });
 
+  it('opens the periodic table and a memory trick', async () => {
+    fetch.mockImplementation((url) => {
+      if (url === '/api/auth/status') return json({ db: true, needsSetup: false, authenticated: true });
+      return json({});
+    });
+    render(<App />);
+    fireEvent.click(await screen.findByText('Pelajaran'));
+    fireEvent.click(await screen.findByText('Kimia'));
+    fireEvent.click(await screen.findByText('Materi'));
+    fireEvent.click(await screen.findByRole('button', { name: /Tabel periodik/ }));
+    expect(await screen.findByRole('tab', { name: 'Cara hafal' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '1 Hidrogen' }));
+    expect(screen.getByText(/Nomor 1/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: 'Cara hafal' }));
+    expect(await screen.findByText(/Hari libur nanti kita robohkan cadas firaun/)).toBeTruthy();
+    expect(screen.getByText(/Beli mangga campur srikaya banyak rasa/)).toBeTruthy();
+  });
+
   it('lists notes and adds a new one', async () => {
     let notes = [{ id: 1, text: 'first' }];
     fetch.mockImplementation((url, opts = {}) => {

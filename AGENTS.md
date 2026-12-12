@@ -25,7 +25,9 @@ React (Vite) frontend + Express API + MySQL, hosted on cPanel shared hosting (Cl
 | `server/auth.js` | PIN hashing, config-table session helpers, cookie parse/set |
 | `server/test/app.test.js` | Server tests (`node:test`, fake pool, no real DB needed) |
 | `client/src/App.jsx` | React UI: PIN setup/login, home menus, nested screens, notes |
-| `client/src/menu.js` | Home menu tree (Pelajaran → Kimia/Matematika, Catatan) |
+| `client/src/menu.js` | Home menu tree (Pelajaran → Kimia/Matematika, Catatan). Kimia includes Materi → Tabel periodik |
+| `client/src/periodic.js` | Element data, golongan mnemonics, and table cell layout |
+| `client/src/PeriodicTable.jsx` | Periodic table plus “Cara hafal” tab |
 | `client/src/style.css` | Mobile-first youthful layout |
 | `client/src/__tests__/App.test.jsx` | Client tests (Vitest + Testing Library, mocked `fetch`) |
 | `client/vite.config.js` | Vite config, `/api` dev proxy to :3000, Vitest jsdom env |

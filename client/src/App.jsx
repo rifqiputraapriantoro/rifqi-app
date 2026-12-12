@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { findMenu, menus } from './menu.js';
+import PeriodicTable from './PeriodicTable.jsx';
 
 const api = (url, opts) => fetch(url, { credentials: 'same-origin', ...opts });
 
@@ -240,6 +241,7 @@ export default function App() {
 
   const title = path.length === 0 ? 'Hai, Rifqi' : current.title;
   const showNotes = current && current.id === 'catatan';
+  const showTable = current && current.screen === 'periodic';
   const showSoon = current && current.soon;
 
   return (
@@ -257,7 +259,7 @@ export default function App() {
         <p className="lead">
           {path.length === 0 ? 'Pilih menu di bawah.' : showSoon ? 'Fitur ini sedang disiapkan.' : current.hint}
         </p>
-        {showNotes ? <NotesScreen /> : showSoon ? (
+        {showNotes ? <NotesScreen /> : showTable ? <PeriodicTable /> : showSoon ? (
           <div className="soon">
             <span>{current.emoji}</span>
             <p>Segera hadir</p>

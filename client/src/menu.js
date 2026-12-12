@@ -9,10 +9,27 @@ export const menus = [
       {
         id: 'kimia',
         title: 'Kimia',
-        hint: 'Latihan dan simulasi rumus',
+        hint: 'Materi, latihan, dan rumus',
         emoji: '🧪',
         tone: 'mint',
         children: [
+          {
+            id: 'materi',
+            title: 'Materi',
+            hint: 'Bahan belajar kimia',
+            emoji: '📖',
+            tone: 'sky',
+            children: [
+              {
+                id: 'tabel-periodik',
+                title: 'Tabel periodik',
+                hint: 'Unsur dan cara hafalnya',
+                emoji: '⚛️',
+                tone: 'mint',
+                screen: 'periodic',
+              },
+            ],
+          },
           { id: 'latihan', title: 'Latihan Soal', hint: 'Segera hadir', emoji: '📝', tone: 'sun', soon: true },
           { id: 'simulasi', title: 'Simulasi rumus', hint: 'Perhitungan kimia', emoji: '⚗️', tone: 'coral', soon: true },
         ],

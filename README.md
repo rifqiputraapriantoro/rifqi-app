@@ -2,7 +2,7 @@
 
 A personal mobile-first web app for cPanel shared hosting (CloudLinux Passenger, Node 22):
 a **React (Vite)** frontend, an **Express** API and a **MySQL** database. Open with a PIN, then use the home menus
-(Pelajaran, Catatan).
+(Pelajaran, Catatan). Kimia includes Materi → Tabel periodik, with school jembatan keledai for groups 1A–8A and periods 2–3.
 
 Live at https://rifqiputra.com. Agent and contributor rules are in [AGENTS.md](AGENTS.md).
 
