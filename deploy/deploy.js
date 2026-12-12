@@ -24,10 +24,12 @@ const ask = (q, hidden) => new Promise((res) => {
     ['app.js', 'app.js'],
     ['server/app.js', 'server/app.js'],
     ['server/createApp.js', 'server/createApp.js'],
+    ['server/migrate.js', 'server/migrate.js'],
     ['package.json', 'package.json'],
   ];
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  for (const f of walk(path.join(root, 'server/migrations'))) files.push([path.relative(root, f), path.relative(root, f)]);
   for (const f of walk(dist)) files.push([path.relative(root, f), path.relative(root, f)]);
 
   if (dry) {

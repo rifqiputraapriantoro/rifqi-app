@@ -11,6 +11,8 @@ Live at https://rifqiputra.com. Agent and contributor rules are in [AGENTS.md](A
 |---|---|
 | `app.js` | Passenger startup file, loads `server/app.js` |
 | `server/app.js` | Entry point: MySQL pool from env vars, starts the server |
+| `server/migrate.js`, `server/migrations/` | Migration runner and migration files (run automatically on startup) |
+| `docker-compose.yml` | Local MySQL for development |
 | `server/createApp.js` | Express app factory: routes, static files, SPA fallback, error handler |
 | `server/test/` | Server tests (`node:test`, fake DB pool) |
 | `client/` | Vite + React app (`src/App.jsx`, tests in `src/__tests__/`) |
@@ -26,7 +28,7 @@ Live at https://rifqiputra.com. Agent and contributor rules are in [AGENTS.md](A
 | `POST /api/notes` | Body `{"text": "..."}`, max 255 chars; returns 201, or 400 if empty |
 | `DELETE /api/notes/:id` | Delete a note, returns 204 |
 
-The notes routes return 503 if no database is configured. The `notes` table is created automatically on startup.
+The notes routes return 503 if no database is configured. The `notes` table is created by a migration.
 
 ## Environment variables
 | Variable | Used by | Notes |
@@ -46,6 +48,8 @@ Local settings go in a git-ignored `.env` file (loaded automatically by `npm run
 ```bash
 cp .env.example .env    # then edit DB_HOST, DB_USER, DB_PASS, DB_NAME
 ```
+Local database (recommended, via Docker): `docker compose up -d`. The defaults in `.env.example` match it.
+
 Without a database the page shows "MySQL not connected" and hides the notes form. To use notes, run MySQL
 (local or Docker) and fill in `.env`, or pass the settings inline:
 ```bash
@@ -63,8 +67,23 @@ Production-style run (one server on http://localhost:3000): `npm run build && np
 | `npm run deploy` | Build, then upload over FTP |
 | `npm run deploy:dry` | List the files that would be uploaded |
 
+## Database migrations
+All schema changes and seed/config data go through migrations in `server/migrations/`. Never edit tables by hand
+or change an old migration. To change the database, add a new file with the next number:
+```js
+// server/migrations/002_add_note_color.js
+module.exports = {
+  async up(db) {
+    await db.query("ALTER TABLE notes ADD COLUMN color VARCHAR(20) NOT NULL DEFAULT 'yellow'");
+  },
+};
+```
+Pending migrations run automatically, in filename order, whenever the service starts (locally and on the host),
+and are recorded in the `schema_migrations` table. A failing migration stops the run and is retried on the next start.
+Deploy uploads the migration files; **Restart** the app in cPanel to apply them.
+
 ## Tests
-`npm test` runs 8 server tests (node:test) and 4 client tests (Vitest + Testing Library). They need no real database.
+`npm test` runs the server tests (node:test, including the migration runner) and the client tests (Vitest + Testing Library). They need no real database.
 Every change to app flow must come with new or updated tests.
 
 ## Deploying to cPanel

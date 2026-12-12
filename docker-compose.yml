@@ -1,0 +1,14 @@
+# Local MySQL for development: `docker compose up -d`
+# Matches the defaults in .env.example. Data persists in the `dbdata` volume.
+services:
+  db:
+    image: mysql:8
+    ports: ["3306:3306"]
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: rifqi_dev
+      MYSQL_USER: rifqi
+      MYSQL_PASSWORD: devpass
+    volumes: [dbdata:/var/lib/mysql]
+volumes:
+  dbdata:

@@ -12,6 +12,7 @@ function fakePool() {
   const calls = [];
   const pool = {
     calls,
+    async getConnection() { return { query: (s, p) => pool.query(s, p), release() {} }; },
     async query(sql, params) {
       calls.push([sql, params]);
       if (/^SELECT id/.test(sql)) return [[{ id: 1, text: 'hi' }]];
@@ -60,7 +61,7 @@ test('POST /api/notes validates and inserts (trimmed, parameterised)', () => {
     const ok = await post({ text: '  hello  ' });
     assert.equal(ok.status, 201);
     assert.deepEqual(await ok.json(), { id: 7, text: 'hello' });
-    const insert = pool.calls.find(([s]) => /^INSERT/.test(s));
+    const insert = pool.calls.find(([s]) => /^INSERT INTO notes/.test(s));
     assert.deepEqual(insert[1], ['hello']);
   });
 });

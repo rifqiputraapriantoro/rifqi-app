@@ -1,17 +1,16 @@
 const path = require('path');
 const express = require('express');
+const { runMigrations } = require('./migrate');
 
 // Builds the Express app. `pool` is a mysql2/promise-like pool (or null when no DB is configured).
-function createApp({ pool, distDir } = {}) {
+function createApp({ pool, distDir, migrationsDir } = {}) {
   const app = express();
   app.use(express.json());
 
+  // Schema changes live in server/migrations and run automatically before DB routes are used.
   const ready = pool
-    ? pool.query(`CREATE TABLE IF NOT EXISTS notes (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        text VARCHAR(255) NOT NULL,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-      )`).catch((e) => console.error('DB init failed:', e.message))
+    ? runMigrations(pool, migrationsDir || path.join(__dirname, 'migrations'))
+        .catch((e) => console.error('Migration failed:', e.message))
     : Promise.resolve();
 
   const needDb = (req, res, next) =>
